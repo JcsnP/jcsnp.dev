@@ -3,7 +3,7 @@
 
 export const site = {
     /** Domain shown in the brand and titles. */
-    domain: 'jcsnp.dev',
+    domain: 'jcsnp',
     /** Browser-tab and meta description. */
     description: 'Personal site of Chitsanupong Paenyoi: projects and contact.',
 
