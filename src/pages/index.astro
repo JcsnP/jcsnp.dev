@@ -1,4 +1,6 @@
 ---
+import { site } from '../config/site';
+
 const projects = [
     {
         title: 'Project one',
@@ -34,9 +36,9 @@ const year = new Date().getFullYear();
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400..800&display=swap" rel="stylesheet" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="Personal site of Chitsanupong Paenyoi: projects, writing and contact." />
+        <meta name="description" content={site.description} />
         <meta name="generator" content={Astro.generator} />
-        <title>jcsnp.dev</title>
+        <title>{site.domain}</title>
         <!-- Set the theme before first paint to avoid a flash of the wrong mode -->
         <script is:inline>
             (function () {
@@ -48,7 +50,7 @@ const year = new Date().getFullYear();
     </head>
     <body>
         <header class="site-header">
-            <a class="brand" href="/">jcsnp.dev</a>
+            <a class="brand" href="/">{site.domain}</a>
             <nav>
                 <a href="#projects">Projects</a>
                 <a href="#writing">Writing</a>
@@ -63,7 +65,7 @@ const year = new Date().getFullYear();
 
         <main>
             <section class="hero">
-                <h1>Hi, I'm Chitsanupong.</h1>
+                <h1>Hi, I'm {site.owner.firstName}.</h1>
                 <p>
                     I build software and tinker with ideas. This is where I keep my projects,
                     my writing, and a way to get in touch.
@@ -98,13 +100,16 @@ const year = new Date().getFullYear();
                 <h2>Contact</h2>
                 <p>
                     Want to talk about a project or just say hello? Reach out at
-                    <a href="mailto:hello@jcsnp.dev">hello@jcsnp.dev</a>.
+                    <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+                </p>
+                <p>
+                    Or find me on <a href={site.socials.x.url} target="_blank" rel="noopener noreferrer">{site.socials.x.label} {site.socials.x.handle}</a>.
                 </p>
             </section>
         </main>
 
         <footer>
-            <p>&copy; {year} Chitsanupong Paenyoi</p>
+            <p>&copy; {year} {site.owner.name}</p>
         </footer>
 
         <script is:inline>

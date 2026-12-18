@@ -1,4 +1,6 @@
 ---
+import { site } from '../config/site';
+
 const colors = [
     { name: 'Teal', token: '--color-teal', hex: '#0E7C7B', role: 'Primary actions and key highlights' },
     { name: 'Teal Deep', token: '--color-teal-deep', hex: '#0A5F5E', role: 'Pressed and hover state for primary' },
@@ -40,11 +42,11 @@ const radii = [
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400..800&display=swap" rel="stylesheet" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Design system · jcsnp.dev</title>
+        <title>Design system · {site.domain}</title>
     </head>
     <body>
         <header class="topbar">
-            <a href="/" class="brand">jcsnp.dev</a>
+            <a href="/" class="brand">{site.domain}</a>
             <span class="tag tag-teal">Design system</span>
         </header>
 
