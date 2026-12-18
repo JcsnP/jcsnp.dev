@@ -5,7 +5,7 @@ export const site = {
     /** Domain shown in the brand and titles. */
     domain: 'jcsnp.dev',
     /** Browser-tab and meta description. */
-    description: 'Personal site of Chitsanupong Paenyoi: projects, writing and contact.',
+    description: 'Personal site of Chitsanupong Paenyoi: projects and contact.',
 
     owner: {
         /** Full name, used in the copyright line. */
@@ -27,3 +27,24 @@ export const site = {
         },
     },
 } as const;
+
+/** Projects listed in the Projects section, in display order. */
+export const projects = [
+    {
+        title: 'Minutely',
+        description: 'Daily time log app. Active since Nov 2026.',
+        href: 'https://tryminutely.com/',
+        logo: '/minutely.svg',
+        links: [
+            { label: 'Website', href: 'https://tryminutely.com/' },
+            { label: 'App Store', href: 'https://apps.apple.com/us/app/minutely-daily-time-log/id6835016205' },
+        ],
+    },
+    {
+        title: 'Coordinate Map',
+        description: 'Active since Dec 2026.',
+        href: 'https://coordinate-map.pages.dev/',
+        logo: '/coordinate-map.svg',
+        links: [{ label: 'Website', href: 'https://coordinate-map.pages.dev/' }],
+    },
+] as const;

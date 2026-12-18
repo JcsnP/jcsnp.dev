@@ -1,28 +1,5 @@
 ---
-import { site } from '../config/site';
-
-const projects = [
-    {
-        title: 'Project one',
-        description: 'A short line about what this project does and why it exists.',
-        href: '#',
-    },
-    {
-        title: 'Project two',
-        description: 'Another project, with the problem it solves and the tools used.',
-        href: '#',
-    },
-    {
-        title: 'Project three',
-        description: 'An experiment or side build worth showing off.',
-        href: '#',
-    },
-];
-
-const posts = [
-    { title: 'Notes on building this site', date: '2026-12-18', href: '#' },
-    { title: 'Something I learned recently', date: '2026-11-30', href: '#' },
-];
+import { projects, site } from '../config/site';
 
 const year = new Date().getFullYear();
 ---
@@ -53,9 +30,7 @@ const year = new Date().getFullYear();
             <a class="brand" href="/">{site.domain}</a>
             <nav>
                 <a href="#projects">Projects</a>
-                <a href="#writing">Writing</a>
                 <a href="#contact">Contact</a>
-                <a href="/design-system">Design system</a>
             </nav>
             <button class="btn btn-outline btn-sm theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode">
                 <svg class="icon icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
@@ -67,30 +42,30 @@ const year = new Date().getFullYear();
             <section class="hero">
                 <h1>Hi, I'm {site.owner.firstName}.</h1>
                 <p>
-                    I build software and tinker with ideas. This is where I keep my projects,
-                    my writing, and a way to get in touch.
+                    I build software and tinker with ideas. This is where I keep my projects
+                    and a way to get in touch.
                 </p>
             </section>
 
             <section id="projects">
-                <h2>Projects</h2>
-                <ul class="cards">
+                <div class="section-head">
+                    <h2>Projects</h2>
+                    <button class="btn btn-outline btn-sm view-toggle" id="view-toggle" type="button" data-view="grid" aria-label="Switch to stacked layout">
+                        <svg class="icon icon-stack" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="5" rx="1" /><rect x="5" y="9.5" width="14" height="5" rx="1" /><rect x="5" y="16" width="14" height="5" rx="1" /></svg>
+                        <svg class="icon icon-grid" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1" /><rect x="13" y="3" width="8" height="8" rx="1" /><rect x="3" y="13" width="8" height="8" rx="1" /><rect x="13" y="13" width="8" height="8" rx="1" /></svg>
+                    </button>
+                </div>
+                <ul class="cards" id="project-cards">
                     {projects.map((project) => (
                         <li class="card">
+                            <img class="card-logo" src={project.logo} alt="" width="44" height="44" />
                             <h3><a href={project.href}>{project.title}</a></h3>
                             <p>{project.description}</p>
-                        </li>
-                    ))}
-                </ul>
-            </section>
-
-            <section id="writing">
-                <h2>Writing</h2>
-                <ul class="posts">
-                    {posts.map((post) => (
-                        <li>
-                            <a href={post.href}>{post.title}</a>
-                            <time datetime={post.date}>{post.date}</time>
+                            <ul class="card-links">
+                                {project.links.map((link) => (
+                                    <li><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<svg class="arrow" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
+                                ))}
+                            </ul>
                         </li>
                     ))}
                 </ul>
@@ -99,7 +74,7 @@ const year = new Date().getFullYear();
             <section id="contact">
                 <h2>Contact</h2>
                 <p>
-                    Want to talk about a project or just say hello? Reach out at
+                    Want to talk about a project or just say hello? Reach out at{' '}
                     <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
                 </p>
                 <p>
@@ -134,7 +109,7 @@ const year = new Date().getFullYear();
         </script>
 
         <style>
-            /* Monochrome tokens, shared with the design system page. */
+            /* Monochrome tokens. */
             :root {
                 --surface: #FFFFFF;
                 --bg: #FFFFFF;
@@ -204,14 +179,55 @@ const year = new Date().getFullYear();
             section:first-of-type { border-top: none; }
             h2 { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 1rem; }
 
+            .section-head {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+                margin-bottom: 1rem;
+            }
+            .section-head h2 { margin: 0; }
+            /* Projects layout toggle: square icon button, icon shows the current layout. */
+            .btn.view-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2rem; padding: 0; }
+            .view-toggle .icon-grid { display: none; }
+            .view-toggle[data-view='grid'] .icon-grid { display: block; }
+            .view-toggle[data-view='grid'] .icon-stack { display: none; }
+
             .cards {
                 list-style: none;
                 padding: 0;
                 margin: 0;
                 display: grid;
                 gap: 1rem;
-                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+            .cards[data-view='row'] {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            /* Layout switch: cards fade and rise in, staggered. Only the cards animate. */
+            @media (prefers-reduced-motion: no-preference) {
+                .cards.is-switching .card {
+                    animation: card-in 0.35s cubic-bezier(0.2, 0, 0, 1) both;
+                }
+                .cards.is-switching .card:nth-child(2) { animation-delay: 0.05s; }
+                .cards.is-switching .card:nth-child(3) { animation-delay: 0.1s; }
+            }
+            @keyframes card-in {
+                from { opacity: 0; transform: translateY(8px); }
+                to { opacity: 1; transform: none; }
+            }
+            /* Stacked layout: logo sits at the leading edge, text to its right. */
+            .cards[data-view='row'] .card {
+                display: grid;
+                grid-template-columns: 44px minmax(0, 1fr);
+                column-gap: 1rem;
+                align-items: start;
+            }
+            .cards[data-view='row'] .card-logo { grid-column: 1; grid-row: 1 / span 3; align-self: center; margin: 0; }
+            .cards[data-view='row'] .card h3,
+            .cards[data-view='row'] .card p,
+            .cards[data-view='row'] .card-links { grid-column: 2; }
 
             .card {
                 background: var(--surface);
@@ -223,17 +239,10 @@ const year = new Date().getFullYear();
             .card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 500; }
             .card h3 a { color: var(--ink); text-decoration: none; }
             .card p { margin: 0; color: var(--text-2); }
-
-            .posts { list-style: none; padding: 0; margin: 0; }
-            .posts li {
-                display: flex;
-                justify-content: space-between;
-                gap: 1rem;
-                flex-wrap: wrap;
-                padding: 0.75rem 0;
-                border-bottom: 1px solid var(--fill);
-            }
-            .posts time { color: var(--text-3); font-size: 0.9rem; }
+            .card-logo { display: block; width: 44px; height: 44px; border-radius: 8px; margin-bottom: 0.75rem; }
+            .card-links { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem; }
+            .card-links a { color: var(--text-2); display: inline-flex; align-items: center; gap: 0.3rem; }
+            .card-links .arrow { flex: none; }
 
             footer {
                 max-width: 960px;
@@ -243,7 +252,7 @@ const year = new Date().getFullYear();
                 font-size: 0.9rem;
             }
 
-            /* Buttons: same solid / outline system as the design system page. */
+            /* Buttons: solid and outline variants. */
             .btn {
                 font-family: inherit;
                 font-weight: 500;
@@ -270,5 +279,35 @@ const year = new Date().getFullYear();
             :root[data-theme='dark'] .icon-sun { display: block; }
             :root[data-theme='dark'] .icon-moon { display: none; }
         </style>
+
+        <script is:inline>
+            (function () {
+                var cards = document.getElementById('project-cards');
+                var button = document.getElementById('view-toggle');
+
+                function apply(view) {
+                    var grid = view === 'grid';
+                    cards.dataset.view = view;
+                    button.dataset.view = view;
+                    button.setAttribute('aria-label', grid ? 'Switch to stacked layout' : 'Switch to grid layout');
+                }
+
+                var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                button.addEventListener('click', function () {
+                    var next = button.dataset.view === 'grid' ? 'row' : 'grid';
+                    localStorage.setItem('projects-layout', next);
+                    apply(next);
+                    if (!reduceMotion) {
+                        // Restart the animation even when the class is already present.
+                        cards.classList.remove('is-switching');
+                        void cards.offsetWidth;
+                        cards.classList.add('is-switching');
+                    }
+                });
+
+                apply(localStorage.getItem('projects-layout') === 'row' ? 'row' : 'grid');
+            })();
+        </script>
     </body>
 </html>
