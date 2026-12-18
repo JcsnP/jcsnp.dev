@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
                 <a href="#projects">Projects</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <button class="btn btn-outline btn-sm theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode">
+            <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode">
                 <svg class="icon icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
                 <svg class="icon icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
             </button>
@@ -40,7 +40,7 @@ const year = new Date().getFullYear();
 
         <main>
             <section class="hero">
-                <h1>Hi, I'm {site.owner.firstName}.</h1>
+                <h1>Hi, I’m {site.owner.firstName}.</h1>
                 <p>
                     I build software and tinker with ideas. This is where I keep my projects
                     and a way to get in touch.
@@ -50,7 +50,7 @@ const year = new Date().getFullYear();
             <section id="projects">
                 <div class="section-head">
                     <h2>Projects</h2>
-                    <button class="btn btn-outline btn-sm view-toggle" id="view-toggle" type="button" data-view="grid" aria-label="Switch to stacked layout">
+                    <button class="icon-btn view-toggle" id="view-toggle" type="button" data-view="grid" aria-label="Switch to stacked layout">
                         <svg class="icon icon-stack" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="5" rx="1" /><rect x="5" y="9.5" width="14" height="5" rx="1" /><rect x="5" y="16" width="14" height="5" rx="1" /></svg>
                         <svg class="icon icon-grid" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1" /><rect x="13" y="3" width="8" height="8" rx="1" /><rect x="3" y="13" width="8" height="8" rx="1" /><rect x="13" y="13" width="8" height="8" rx="1" /></svg>
                     </button>
@@ -73,10 +73,8 @@ const year = new Date().getFullYear();
 
             <section id="contact">
                 <h2>Contact</h2>
-                <p>
-                    Want to talk about a project or just say hello? Reach out at{' '}
-                    <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
-                </p>
+                <p>Want to talk about a project or just say hello?</p>
+                <a class="email" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
                 <p>
                     Or find me on <a href={site.socials.x.url} target="_blank" rel="noopener noreferrer">{site.socials.x.label} {site.socials.x.handle}</a>.
                 </p>
@@ -111,32 +109,39 @@ const year = new Date().getFullYear();
         <style>
             /* Monochrome tokens. */
             :root {
-                --surface: #FFFFFF;
                 --bg: #FFFFFF;
                 --ink: #0A0A0A;
-                --ink-hover: #2B2B2B;
                 --text-2: #4D4D4D;
-                --text-3: #8A8A8A;
-                --line: #D4D4D4;
+                --text-3: #6B6B6B;
+                --underline: #A3A3A3;
+                --line: #E2E2E2;
                 --fill: #EFEFEF;
-                --on-ink: #FFFFFF;
                 color-scheme: light;
             }
 
             :root[data-theme='dark'] {
-                --surface: #0A0A0A;
                 --bg: #0A0A0A;
                 --ink: #F2F2F2;
-                --ink-hover: #D4D4D4;
                 --text-2: #B3B3B3;
                 --text-3: #8A8A8A;
-                --line: #333333;
+                --underline: #666666;
+                --line: #2A2A2A;
                 --fill: #1A1A1A;
-                --on-ink: #0A0A0A;
                 color-scheme: dark;
             }
 
             * { box-sizing: border-box; }
+
+            /* Dragged text: invert the monochrome palette instead of the browser's blue. */
+            ::selection {
+                background: var(--ink);
+                color: var(--bg);
+            }
+
+            html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+            @media (prefers-reduced-motion: reduce) {
+                html { scroll-behavior: auto; }
+            }
 
             body {
                 margin: 0;
@@ -144,72 +149,106 @@ const year = new Date().getFullYear();
                 color: var(--ink);
                 background: var(--bg);
                 line-height: 1.6;
-                transition: background 0.2s, color 0.2s;
             }
 
-            a { color: var(--ink); text-underline-offset: 3px; }
+            /* Links: a quiet underline that turns hand-drawn on hover, to match the lettering. */
+            a {
+                color: var(--ink);
+                text-decoration: underline;
+                text-decoration-color: var(--underline);
+                text-decoration-thickness: 1px;
+                text-underline-offset: 0.3em;
+            }
+            a:hover { text-decoration-style: wavy; text-decoration-color: currentColor; }
+            a:focus-visible,
+            .icon-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+            /* One column shared by header, main and footer. */
+            .site-header,
+            main,
+            footer { max-width: 51rem; margin: 0 auto; padding-inline: 1.5rem; }
 
             .site-header {
                 display: flex;
-                justify-content: space-between;
                 align-items: center;
-                flex-wrap: wrap;
-                gap: 1rem;
-                max-width: 960px;
-                margin: 0 auto;
-                padding: 1.5rem;
+                gap: 1.25rem;
+                padding-block: 1.5rem;
             }
-            .brand { font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+            .brand { font-weight: 600; text-decoration: none; margin-right: auto; }
+            nav { display: flex; gap: 1.25rem; }
+            nav a { color: var(--text-2); text-decoration: none; padding-block: 0.5rem; }
+            nav a:hover { color: var(--ink); text-decoration: underline wavy 1px; }
 
-            nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-            nav a { color: var(--text-2); text-decoration: none; }
-            nav a:hover { color: var(--ink); }
-
-            main {
-                max-width: 960px;
-                margin: 0 auto;
-                padding: 0 1.5rem;
+            .hero { padding: clamp(3.5rem, 10vw, 6.5rem) 0 clamp(3.5rem, 9vw, 5.5rem); }
+            .hero h1 {
+                font-size: clamp(2rem, 6vw, 2.75rem);
+                font-weight: 600;
+                letter-spacing: -0.02em;
+                line-height: 1.15;
+                margin: 0 0 0.75rem;
+                text-wrap: balance;
             }
+            .hero p { font-size: 1.1rem; color: var(--text-2); max-width: 34rem; margin: 0; text-wrap: pretty; }
 
-            .hero { padding: 3rem 0 2rem; }
-            .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 600; letter-spacing: -0.03em; margin: 0 0 0.5rem; line-height: 1.1; }
-            .hero p { font-size: 1.15rem; color: var(--text-2); max-width: 40rem; margin: 0; }
+            #projects,
+            #contact { scroll-margin-top: 1.5rem; }
+            #contact { padding: clamp(4rem, 10vw, 6rem) 0 clamp(3rem, 8vw, 5rem); }
 
-            section { padding: 2rem 0; border-top: 1px solid var(--line); }
-            section:first-of-type { border-top: none; }
-            h2 { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 1rem; }
+            h2 { font-size: 1.25rem; font-weight: 600; line-height: 1.3; margin: 0; }
 
             .section-head {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                flex-wrap: wrap;
-                gap: 1rem;
-                margin-bottom: 1rem;
+                margin-bottom: 1.25rem;
             }
-            .section-head h2 { margin: 0; }
-            /* Projects layout toggle: square icon button, icon shows the current layout. */
-            .btn.view-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2rem; padding: 0; }
-            .view-toggle .icon-grid { display: none; }
-            .view-toggle[data-view='grid'] .icon-grid { display: block; }
-            .view-toggle[data-view='grid'] .icon-stack { display: none; }
 
             .cards {
                 list-style: none;
                 padding: 0;
                 margin: 0;
                 display: grid;
-                gap: 1rem;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
-            .cards[data-view='row'] {
-                grid-template-columns: minmax(0, 1fr);
+            .cards[data-view='row'] { grid-template-columns: minmax(0, 1fr); }
+
+            .card {
+                display: flex;
+                flex-direction: column;
             }
+            .card-logo { display: block; width: 44px; height: 44px; border-radius: 4px; margin-bottom: 1rem; }
+            .card h3 { margin: 0 0 0.25rem; font-size: 1.1rem; font-weight: 500; line-height: 1.35; }
+            .card h3 a { text-decoration: none; }
+            .card h3 a:hover { text-decoration: underline wavy 1px; }
+            .card p { margin: 0; color: var(--text-2); text-wrap: balance; }
+            /* Links sit on the entry's bottom edge, so they line up across a row. */
+            .card-links { list-style: none; padding: 0.75rem 0 0; margin: auto 0 0; display: flex; gap: 0.25rem 1.25rem; flex-wrap: wrap; font-size: 0.95rem; }
+            .card-links a { display: inline-flex; align-items: center; gap: 0.3rem; padding-block: 0.25rem; }
+            .card-links .arrow { flex: none; color: var(--text-3); }
+
+            /* Stacked layout: logo at the leading edge, text to its right. */
+            .cards[data-view='row'] .card {
+                display: grid;
+                grid-template-columns: 44px minmax(0, 1fr);
+                column-gap: 1.25rem;
+            }
+            .cards[data-view='row'] .card-logo { grid-row: 1 / span 3; margin: 0; }
+            .cards[data-view='row'] .card h3,
+            .cards[data-view='row'] .card p,
+            .cards[data-view='row'] .card-links { grid-column: 2; }
+            
+            /* Dim dividers between projects: horizontal when stacked, vertical between grid columns. */
+            .card + .card { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+            @media (min-width: 38.01rem) {
+                .cards:not([data-view='row']) { row-gap: 2.5rem; }
+                .cards:not([data-view='row']) .card { margin-top: 0; padding-top: 0; border-top: 0; }
+                .cards:not([data-view='row']) .card:nth-child(odd) { padding-right: 2rem; }
+                .cards:not([data-view='row']) .card:nth-child(even) { padding-left: 2rem; border-left: 1px solid var(--line); }
+            }
+
             /* Layout switch: cards fade and rise in, staggered. Only the cards animate. */
             @media (prefers-reduced-motion: no-preference) {
-                .cards.is-switching .card {
-                    animation: card-in 0.35s cubic-bezier(0.2, 0, 0, 1) both;
-                }
+                .cards.is-switching .card { animation: card-in 0.35s cubic-bezier(0.2, 0, 0, 1) both; }
                 .cards.is-switching .card:nth-child(2) { animation-delay: 0.05s; }
                 .cards.is-switching .card:nth-child(3) { animation-delay: 0.1s; }
             }
@@ -217,67 +256,55 @@ const year = new Date().getFullYear();
                 from { opacity: 0; transform: translateY(8px); }
                 to { opacity: 1; transform: none; }
             }
-            /* Stacked layout: logo sits at the leading edge, text to its right. */
-            .cards[data-view='row'] .card {
-                display: grid;
-                grid-template-columns: 44px minmax(0, 1fr);
-                column-gap: 1rem;
-                align-items: start;
-            }
-            .cards[data-view='row'] .card-logo { grid-column: 1; grid-row: 1 / span 3; align-self: center; margin: 0; }
-            .cards[data-view='row'] .card h3,
-            .cards[data-view='row'] .card p,
-            .cards[data-view='row'] .card-links { grid-column: 2; }
 
-            .card {
-                background: var(--surface);
-                border: 1px solid var(--line);
-                border-radius: 2px;
-                padding: 1.25rem;
-            }
-
-            .card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 500; }
-            .card h3 a { color: var(--ink); text-decoration: none; }
-            .card p { margin: 0; color: var(--text-2); }
-            .card-logo { display: block; width: 44px; height: 44px; border-radius: 8px; margin-bottom: 0.75rem; }
-            .card-links { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem; }
-            .card-links a { color: var(--text-2); display: inline-flex; align-items: center; gap: 0.3rem; }
-            .card-links .arrow { flex: none; }
-
-            footer {
-                max-width: 960px;
-                margin: 0 auto;
-                padding: 2rem 1.5rem 3rem;
-                color: var(--text-3);
-                font-size: 0.9rem;
-            }
-
-            /* Buttons: solid and outline variants. */
-            .btn {
-                font-family: inherit;
+            #contact p { margin: 0.5rem 0 0; color: var(--text-2); }
+            .email {
+                display: inline-block;
+                margin-top: 0.5rem;
+                font-size: 1.1rem;
                 font-weight: 500;
-                font-size: 0.85rem;
-                color: var(--on-ink);
-                background: var(--ink);
-                border: 1px solid var(--ink);
-                border-radius: 2px;
-                padding: 0 0.9rem;
-                height: 2rem;
-                line-height: 1;
-                cursor: pointer;
-                transition: background 0.15s, color 0.15s;
+                overflow-wrap: anywhere;
             }
-            .btn:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
-            .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-            .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--ink); }
-            .btn-outline:hover { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
 
-            /* Theme toggle: square icon button. Moon in light mode, sun in dark. */
-            .btn.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2rem; padding: 0; }
+            footer { padding-block: 1.5rem 3rem; color: var(--text-3); font-size: 0.9rem; }
+            footer p { margin: 0; }
+
+            /* Square icon buttons, pulled out so the icon itself meets the column edge. */
+            .icon-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex: none;
+                width: 2.5rem;
+                height: 2.5rem;
+                margin-right: -0.75rem;
+                padding: 0;
+                color: var(--text-2);
+                background: transparent;
+                border: 0;
+                border-radius: 2px;
+                cursor: pointer;
+            }
+            .icon-btn:hover { color: var(--ink); background: var(--fill); }
+
+            /* Theme toggle: moon in light mode, sun in dark. */
             .icon { display: block; }
             .icon-sun { display: none; }
             :root[data-theme='dark'] .icon-sun { display: block; }
             :root[data-theme='dark'] .icon-moon { display: none; }
+
+            /* Projects layout toggle: icon shows the current layout. */
+            .view-toggle .icon-grid { display: none; }
+            .view-toggle[data-view='grid'] .icon-grid { display: block; }
+            .view-toggle[data-view='grid'] .icon-stack { display: none; }
+
+            /* Narrow screens: one column either way, so the layout toggle has nothing to do. */
+            @media (max-width: 38rem) {
+                .cards { grid-template-columns: minmax(0, 1fr); }
+                .view-toggle { display: none; }
+                .site-header { gap: 1rem; }
+                nav { gap: 1rem; }
+            }
         </style>
 
         <script is:inline>
