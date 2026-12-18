@@ -1,4 +1,28 @@
 ---
+const projects = [
+    {
+        title: 'Project one',
+        description: 'A short line about what this project does and why it exists.',
+        href: '#',
+    },
+    {
+        title: 'Project two',
+        description: 'Another project, with the problem it solves and the tools used.',
+        href: '#',
+    },
+    {
+        title: 'Project three',
+        description: 'An experiment or side build worth showing off.',
+        href: '#',
+    },
+];
+
+const posts = [
+    { title: 'Notes on building this site', date: '2026-12-18', href: '#' },
+    { title: 'Something I learned recently', date: '2026-11-30', href: '#' },
+];
+
+const year = new Date().getFullYear();
 ---
 
 <html lang="en">
@@ -6,11 +30,240 @@
         <meta charset="utf-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" />
-        <meta name="viewport" content="width=device-width" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400..800&display=swap" rel="stylesheet" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Personal site of Chitsanupong Paenyoi: projects, writing and contact." />
         <meta name="generator" content={Astro.generator} />
-        <title>Astro</title>
+        <title>jcsnp.dev</title>
+        <!-- Set the theme before first paint to avoid a flash of the wrong mode -->
+        <script is:inline>
+            (function () {
+                var saved = localStorage.getItem('theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            })();
+        </script>
     </head>
     <body>
-        <h1>Astro</h1>
+        <header class="site-header">
+            <a class="brand" href="/">jcsnp.dev</a>
+            <nav>
+                <a href="#projects">Projects</a>
+                <a href="#writing">Writing</a>
+                <a href="#contact">Contact</a>
+                <a href="/design-system">Design system</a>
+            </nav>
+            <button class="btn btn-outline btn-sm theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode">
+                <svg class="icon icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+                <svg class="icon icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+            </button>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h1>Hi, I'm Chitsanupong.</h1>
+                <p>
+                    I build software and tinker with ideas. This is where I keep my projects,
+                    my writing, and a way to get in touch.
+                </p>
+            </section>
+
+            <section id="projects">
+                <h2>Projects</h2>
+                <ul class="cards">
+                    {projects.map((project) => (
+                        <li class="card">
+                            <h3><a href={project.href}>{project.title}</a></h3>
+                            <p>{project.description}</p>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <section id="writing">
+                <h2>Writing</h2>
+                <ul class="posts">
+                    {posts.map((post) => (
+                        <li>
+                            <a href={post.href}>{post.title}</a>
+                            <time datetime={post.date}>{post.date}</time>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <section id="contact">
+                <h2>Contact</h2>
+                <p>
+                    Want to talk about a project or just say hello? Reach out at
+                    <a href="mailto:hello@jcsnp.dev">hello@jcsnp.dev</a>.
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; {year} Chitsanupong Paenyoi</p>
+        </footer>
+
+        <script is:inline>
+            (function () {
+                var root = document.documentElement;
+                var button = document.getElementById('theme-toggle');
+
+                function sync() {
+                    var dark = root.dataset.theme === 'dark';
+                    button.setAttribute('aria-pressed', String(dark));
+                }
+
+                button.addEventListener('click', function () {
+                    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                    root.dataset.theme = next;
+                    localStorage.setItem('theme', next);
+                    sync();
+                });
+
+                sync();
+            })();
+        </script>
+
+        <style>
+            /* Monochrome tokens, shared with the design system page. */
+            :root {
+                --surface: #FFFFFF;
+                --bg: #FFFFFF;
+                --ink: #0A0A0A;
+                --ink-hover: #2B2B2B;
+                --text-2: #4D4D4D;
+                --text-3: #8A8A8A;
+                --line: #D4D4D4;
+                --fill: #EFEFEF;
+                --on-ink: #FFFFFF;
+                color-scheme: light;
+            }
+
+            :root[data-theme='dark'] {
+                --surface: #0A0A0A;
+                --bg: #0A0A0A;
+                --ink: #F2F2F2;
+                --ink-hover: #D4D4D4;
+                --text-2: #B3B3B3;
+                --text-3: #8A8A8A;
+                --line: #333333;
+                --fill: #1A1A1A;
+                --on-ink: #0A0A0A;
+                color-scheme: dark;
+            }
+
+            * { box-sizing: border-box; }
+
+            body {
+                margin: 0;
+                font-family: 'Playpen Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+                color: var(--ink);
+                background: var(--bg);
+                line-height: 1.6;
+                transition: background 0.2s, color 0.2s;
+            }
+
+            a { color: var(--ink); text-underline-offset: 3px; }
+
+            .site-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+                max-width: 960px;
+                margin: 0 auto;
+                padding: 1.5rem;
+            }
+            .brand { font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+
+            nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+            nav a { color: var(--text-2); text-decoration: none; }
+            nav a:hover { color: var(--ink); }
+
+            main {
+                max-width: 960px;
+                margin: 0 auto;
+                padding: 0 1.5rem;
+            }
+
+            .hero { padding: 3rem 0 2rem; }
+            .hero h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 600; letter-spacing: -0.03em; margin: 0 0 0.5rem; line-height: 1.1; }
+            .hero p { font-size: 1.15rem; color: var(--text-2); max-width: 40rem; margin: 0; }
+
+            section { padding: 2rem 0; border-top: 1px solid var(--line); }
+            section:first-of-type { border-top: none; }
+            h2 { font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 1rem; }
+
+            .cards {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: grid;
+                gap: 1rem;
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+
+            .card {
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 2px;
+                padding: 1.25rem;
+            }
+
+            .card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; font-weight: 500; }
+            .card h3 a { color: var(--ink); text-decoration: none; }
+            .card p { margin: 0; color: var(--text-2); }
+
+            .posts { list-style: none; padding: 0; margin: 0; }
+            .posts li {
+                display: flex;
+                justify-content: space-between;
+                gap: 1rem;
+                flex-wrap: wrap;
+                padding: 0.75rem 0;
+                border-bottom: 1px solid var(--fill);
+            }
+            .posts time { color: var(--text-3); font-size: 0.9rem; }
+
+            footer {
+                max-width: 960px;
+                margin: 0 auto;
+                padding: 2rem 1.5rem 3rem;
+                color: var(--text-3);
+                font-size: 0.9rem;
+            }
+
+            /* Buttons: same solid / outline system as the design system page. */
+            .btn {
+                font-family: inherit;
+                font-weight: 500;
+                font-size: 0.85rem;
+                color: var(--on-ink);
+                background: var(--ink);
+                border: 1px solid var(--ink);
+                border-radius: 2px;
+                padding: 0 0.9rem;
+                height: 2rem;
+                line-height: 1;
+                cursor: pointer;
+                transition: background 0.15s, color 0.15s;
+            }
+            .btn:hover { background: var(--ink-hover); border-color: var(--ink-hover); }
+            .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+            .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+            .btn-outline:hover { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+
+            /* Theme toggle: square icon button. Moon in light mode, sun in dark. */
+            .btn.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2rem; padding: 0; }
+            .icon { display: block; }
+            .icon-sun { display: none; }
+            :root[data-theme='dark'] .icon-sun { display: block; }
+            :root[data-theme='dark'] .icon-moon { display: none; }
+        </style>
     </body>
 </html>
