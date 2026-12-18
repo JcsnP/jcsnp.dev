@@ -1,0 +1,13 @@
+{
+  "plugins": ["prettier-plugin-astro"],
+  "overrides": [
+    {
+      "files": ["*.{ts,tsx,js,jsx,html,astro}"],
+      "options": { "tabWidth": 4 }
+    },
+    {
+      "files": ["*.{css,json}"],
+      "options": { "tabWidth": 2 }
+    }
+  ]
+}
