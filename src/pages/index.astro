@@ -61,6 +61,11 @@ const year = new Date().getFullYear();
                             <img class="card-logo" src={project.logo} alt="" width="44" height="44" />
                             <h3><a href={project.href}>{project.title}</a></h3>
                             <p>{project.description}</p>
+                            <ul class="card-tags">
+                                {project.tags.map((tag) => (
+                                    <li>#{tag}</li>
+                                ))}
+                            </ul>
                             <ul class="card-links">
                                 {project.links.map((link) => (
                                     <li><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<svg class="arrow" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></li>
@@ -221,6 +226,7 @@ const year = new Date().getFullYear();
             .card h3 a { text-decoration: none; }
             .card h3 a:hover { text-decoration: underline wavy 1px; }
             .card p { margin: 0; color: var(--text-2); text-wrap: balance; }
+            .card-tags { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; gap: 0.25rem 0.75rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--text-3); }
             /* Links sit on the entry's bottom edge, so they line up across a row. */
             .card-links { list-style: none; padding: 0.75rem 0 0; margin: auto 0 0; display: flex; gap: 0.25rem 1.25rem; flex-wrap: wrap; font-size: 0.95rem; }
             .card-links a { display: inline-flex; align-items: center; gap: 0.3rem; padding-block: 0.25rem; }

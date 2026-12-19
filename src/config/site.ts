@@ -33,6 +33,7 @@ export const projects = [
     {
         title: 'Minutely',
         description: 'Daily time log app. Active since Nov 2026.',
+        tags: ['mobile'],
         href: 'https://tryminutely.com/',
         logo: '/minutely.svg',
         links: [
@@ -43,6 +44,7 @@ export const projects = [
     {
         title: 'Coordinate Map',
         description: 'Active since Dec 2026.',
+        tags: ['website'],
         href: 'https://coordinate-map.pages.dev/',
         logo: '/coordinate-map.svg',
         links: [{ label: 'Website', href: 'https://coordinate-map.pages.dev/' }],
