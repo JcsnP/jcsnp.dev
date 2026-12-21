@@ -25,6 +25,10 @@ export const site = {
             handle: '@_jcsnp',
             url: 'https://x.com/_jcsnp',
         },
+        kofi: {
+            label: 'Ko-fi',
+            url: 'https://ko-fi.com/jcsnp',
+        },
     },
 } as const;
 

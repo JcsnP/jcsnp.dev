@@ -31,6 +31,10 @@ const year = new Date().getFullYear();
             <nav>
                 <a href="#projects">Projects</a>
                 <a href="#contact">Contact</a>
+                <a class="kofi" href={site.socials.kofi.url} target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h13v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM16 9h2a3 3 0 0 1 0 6h-2.2" /></svg>
+                    {site.socials.kofi.label}
+                </a>
             </nav>
             <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark mode">
                 <svg class="icon icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
@@ -180,9 +184,28 @@ const year = new Date().getFullYear();
                 padding-block: 1.5rem;
             }
             .brand { font-weight: 600; text-decoration: none; margin-right: auto; }
-            nav { display: flex; gap: 1.25rem; }
+            nav { display: flex; align-items: center; gap: 1.25rem; }
             nav a { color: var(--text-2); text-decoration: none; padding-block: 0.5rem; }
             nav a:hover { color: var(--ink); text-decoration: underline wavy 1px; }
+
+            /* Ko-fi: the one spot of colour, in their coral. Dark text keeps it readable in both themes. */
+            nav a.kofi {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.35rem 0.85rem;
+                font-weight: 600;
+                white-space: nowrap;
+                color: #0A0A0A;
+                background: #FF5E5B;
+                border-radius: 999px;
+                transition: transform 0.15s ease;
+            }
+            nav a.kofi:hover { color: #0A0A0A; text-decoration: none; transform: translateY(-1px) rotate(-2deg); }
+            @media (prefers-reduced-motion: reduce) {
+                nav a.kofi { transition: none; }
+                nav a.kofi:hover { transform: none; }
+            }
 
             .hero { padding: clamp(3.5rem, 10vw, 6.5rem) 0 clamp(3.5rem, 9vw, 5.5rem); }
             .hero h1 {
@@ -310,6 +333,17 @@ const year = new Date().getFullYear();
                 .view-toggle { display: none; }
                 .site-header { gap: 1rem; }
                 nav { gap: 1rem; }
+            }
+
+            /* Smallest phones: tighten up so the header stays on one line. */
+            @media (max-width: 26rem) {
+                .site-header { gap: 0.75rem; padding-inline: 1rem; }
+                nav { gap: 0.75rem; font-size: 0.9rem; }
+                nav a.kofi { padding-inline: 0.6rem; }
+            }
+            @media (max-width: 23rem) {
+                .site-header, nav { gap: 0.55rem; }
+                nav a.kofi svg { display: none; }
             }
         </style>
 
