@@ -24,6 +24,15 @@ const year = new Date().getFullYear();
                 document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
             })();
         </script>
+        <!-- Hide the page until the dither intro covers it. If that hasn't started in time, show it anyway. -->
+        <script is:inline>
+            (function () {
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                var root = document.documentElement;
+                root.dataset.intro = 'waiting';
+                window.introTimeout = setTimeout(function () { delete root.dataset.intro; }, 2500);
+            })();
+        </script>
     </head>
     <body>
         <header class="site-header">
@@ -94,25 +103,9 @@ const year = new Date().getFullYear();
             <p>&copy; {year} {site.owner.name}</p>
         </footer>
 
-        <script is:inline>
-            (function () {
-                var root = document.documentElement;
-                var button = document.getElementById('theme-toggle');
-
-                function sync() {
-                    var dark = root.dataset.theme === 'dark';
-                    button.setAttribute('aria-pressed', String(dark));
-                }
-
-                button.addEventListener('click', function () {
-                    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-                    root.dataset.theme = next;
-                    localStorage.setItem('theme', next);
-                    sync();
-                });
-
-                sync();
-            })();
+        <script>
+            import '../scripts/dither-intro';
+            import '../scripts/dither-theme';
         </script>
 
         <style>
@@ -140,6 +133,9 @@ const year = new Date().getFullYear();
             }
 
             * { box-sizing: border-box; }
+
+            /* Dither intro: nothing shows until the dots are in place. */
+            :root[data-intro='waiting'] body { opacity: 0; }
 
             /* Dragged text: invert the monochrome palette instead of the browser's blue. */
             ::selection {
