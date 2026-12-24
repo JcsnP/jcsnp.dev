@@ -32,11 +32,26 @@ export const site = {
     },
 } as const;
 
+interface Project {
+    title: string;
+    /** Cut to one line with an ellipsis when it doesn't fit. */
+    subtitle?: string;
+    /** Month the project went live, e.g. 'Nov 2026'. */
+    start: string;
+    /** Month it stopped being active. Leave out while it is active, and the site shows "Present". */
+    end?: string;
+    tags: string[];
+    href: string;
+    logo: string;
+    links: { label: string; href: string }[];
+}
+
 /** Projects listed in the Projects section, in display order. */
-export const projects = [
+export const projects: Project[] = [
     {
         title: 'Minutely',
-        description: 'Daily time log app. Active since Nov 2026.',
+        subtitle: 'Daily time log app.',
+        start: 'Nov 2026',
         tags: ['mobile'],
         href: 'https://tryminutely.com/',
         logo: '/minutely.svg',
@@ -47,10 +62,19 @@ export const projects = [
     },
     {
         title: 'Coordinate Map',
-        description: 'Active since Dec 2026.',
+        start: 'Dec 2026',
         tags: ['website'],
         href: 'https://coordinate-map.pages.dev/',
         logo: '/coordinate-map.svg',
         links: [{ label: 'Website', href: 'https://coordinate-map.pages.dev/' }],
     },
-] as const;
+    {
+        title: 'Rock Paper Nations',
+        subtitle: 'Rock paper scissors against other players. If you lose, your country loses.',
+        start: 'Dec 2026',
+        tags: ['website'],
+        href: 'https://rockpapernations.jcsnpch.workers.dev/',
+        logo: '/rock-paper-nations.svg',
+        links: [{ label: 'Website', href: 'https://rockpapernations.jcsnpch.workers.dev/' }],
+    },
+];

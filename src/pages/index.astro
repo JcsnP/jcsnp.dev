@@ -73,7 +73,8 @@ const year = new Date().getFullYear();
                         <li class="card">
                             <img class="card-logo" src={project.logo} alt="" width="44" height="44" />
                             <h3><a href={project.href}>{project.title}</a></h3>
-                            <p>{project.description}</p>
+                            {project.subtitle && <p class="card-subtitle">{project.subtitle}</p>}
+                            <p>{project.start} – {project.end ?? 'Present'}</p>
                             <ul class="card-tags">
                                 {project.tags.map((tag) => (
                                     <li>#{tag}</li>
@@ -244,7 +245,9 @@ const year = new Date().getFullYear();
             .card h3 { margin: 0 0 0.25rem; font-size: 1.1rem; font-weight: 500; line-height: 1.35; }
             .card h3 a { text-decoration: none; }
             .card h3 a:hover { text-decoration: underline wavy 1px; }
-            .card p { margin: 0; color: var(--text-2); text-wrap: balance; }
+            .card p { margin: 0; color: var(--text-2); }
+            /* One line only, so subtitle and dates never take more than two. */
+            .card .card-subtitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
             .card-tags { list-style: none; padding: 0; margin: 0.5rem 0 0; display: flex; gap: 0.25rem 0.75rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--text-3); }
             /* Links sit on the entry's bottom edge, so they line up across a row. */
             .card-links { list-style: none; padding: 0.75rem 0 0; margin: auto 0 0; display: flex; gap: 0.25rem 1.25rem; flex-wrap: wrap; font-size: 0.95rem; }
@@ -260,6 +263,7 @@ const year = new Date().getFullYear();
             .cards[data-view='row'] .card-logo { grid-row: 1 / span 3; margin: 0; }
             .cards[data-view='row'] .card h3,
             .cards[data-view='row'] .card p,
+            .cards[data-view='row'] .card-tags,
             .cards[data-view='row'] .card-links { grid-column: 2; }
             
             /* Dim dividers between projects: horizontal when stacked, vertical between grid columns. */
