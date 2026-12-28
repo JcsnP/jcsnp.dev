@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
+    "@fontsource-variable/geist": "^6.0.1",
     "astro": "^7.5.2"
   },
   "devDependencies": {

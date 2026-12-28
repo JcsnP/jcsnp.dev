@@ -8,12 +8,10 @@ export const site = {
     description: 'Personal site of Chitsanupong Paenyoi: projects and contact.',
 
     owner: {
-        /** Full name, used in the copyright line. */
+        /** Full name, used in the hero heading and the copyright line. */
         name: 'Chitsanupong Paenyoi',
         /** Handle / alias. */
         alias: 'JcsnP',
-        /** First name, used in the hero heading. */
-        firstName: 'Chitsanupong',
     },
 
     /** Public contact address shown on the site. */
@@ -34,11 +32,11 @@ export const site = {
 
 interface Project {
     title: string;
-    /** Cut to one line with an ellipsis when it doesn't fit. */
+    /** One short sentence saying what it is. */
     subtitle?: string;
     /** Month the project went live, e.g. 'Nov 2026'. */
     start: string;
-    /** Month it stopped being active. Leave out while it is active, and the site shows "Present". */
+    /** Month it stopped being active. Leave out while it is active, and the site shows "Since <start>". */
     end?: string;
     tags: string[];
     href: string;
@@ -62,6 +60,7 @@ export const projects: Project[] = [
     },
     {
         title: 'Coordinate Map',
+        subtitle: 'Zoom into a map grid to find coordinates, one decimal place at a time.',
         start: 'Dec 2026',
         tags: ['website'],
         href: 'https://coordinate-map.pages.dev/',
