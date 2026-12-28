@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { title, description = site.description, schema } = Astro.props;
-const pageTitle = title ? `${title} | ${site.owner.name} (${site.owner.alias})` : site.title;
+const pageTitle = title ? `${title} | ${site.owner.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // The card shown when a link is shared. Social sites need the full address.
 const image = new URL('/og.png', Astro.site);

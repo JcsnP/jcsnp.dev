@@ -333,6 +333,23 @@ const drawings = {
             { ink: '37,7 29,18 32,32 43,39 57,38' },
         ],
     },
+    // Browser tab icon: an abstract sun, one spiral of ink on a loose patch of colour.
+    // Rendered by src/pages/favicon.svg.ts with fixed colours.
+    favicon: {
+        width: 7.5,
+        marks: [
+            { fill: '32,13 42,15 50,23 52,33 48,43 40,50 30,51 20,47 13,38 13,27 19,18', colour: 'sunlight', soft: true },
+            { ink: '32,1 33,9', colour: 'sunlight' },
+            { ink: '54,9 49,15', colour: 'sunlight' },
+            { ink: '63,31 56,32', colour: 'sunlight' },
+            { ink: '55,54 49,49', colour: 'sunlight' },
+            { ink: '33,63 32,55', colour: 'sunlight' },
+            { ink: '10,55 15,49', colour: 'sunlight' },
+            { ink: '1,33 8,32', colour: 'sunlight' },
+            { ink: '9,10 15,15', colour: 'sunlight' },
+            { ink: '32,33 35,29 31,25 25,27 22,33 25,40 33,43 41,39 44,31 41,23', width: 5.4 },
+        ],
+    },
 } satisfies Record<string, Drawing>;
 
 export type DrawingName = keyof typeof drawings;

@@ -5,7 +5,7 @@ import type { DrawingName } from '../drawings';
 
 export const site = {
     /** Home page title in the browser tab and search results. */
-    title: 'Chitsanupong Paenyoi (JcsnP) | Software developer',
+    title: 'Chitsanupong Paenyoi',
     /** Text under the title in search results. */
     description:
         'Chitsanupong Paenyoi, also known as JcsnP, is a software developer who makes apps, websites and browser extensions. See projects and get in touch.',
