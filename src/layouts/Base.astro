@@ -16,6 +16,9 @@ interface Props {
 const { title, description = site.description, schema } = Astro.props;
 const pageTitle = title ? `${title} | ${site.owner.name} (${site.owner.alias})` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// The card shown when a link is shared. Social sites need the full address.
+const image = new URL('/og.png', Astro.site);
+const imageAlt = `A hand-drawn desk with a lamp, a laptop and a plant, above the name ${site.owner.name}.`;
 const year = new Date().getFullYear();
 ---
 
@@ -35,7 +38,12 @@ const year = new Date().getFullYear();
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:creator" content={site.socials.x.handle} />
         {schema && (
             <script
