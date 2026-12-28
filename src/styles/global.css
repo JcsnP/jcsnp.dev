@@ -9,7 +9,6 @@
   --green: #62b04f;
   --white: #ffffff;
   --line: #b9c0ce;
-  --glow: transparent;
   color-scheme: light;
 }
 
@@ -24,7 +23,6 @@
   --green: #3f8038;
   --white: #34463f;
   --line: #55685f;
-  --glow: #4b5233;
   color-scheme: dark;
 }
 

@@ -5,7 +5,19 @@
 // Points are "x,y" pairs inside the drawing's viewBox (64 x 64 unless `size` says otherwise).
 import { oval } from './brush';
 
-export type Colour = 'red' | 'yellow' | 'blue' | 'green' | 'white' | 'ink' | 'glow' | 'paper' | 'line';
+export type Colour = 'red' | 'yellow' | 'blue' | 'green' | 'white' | 'ink' | 'paper' | 'line' | Daylight;
+/** Colours that change with the time of day. Only set inside Mountains.astro. */
+type Daylight =
+    | 'sky'
+    | 'sunlight'
+    | 'moonlight'
+    | 'glint'
+    | 'water'
+    | 'far'
+    | 'slope-left'
+    | 'slope-right'
+    | 'snow'
+    | 'grass';
 export type Mark = { part?: string } & (
     { ink: string; width?: number; colour?: Colour } | { fill: string; colour: Colour; soft?: boolean }
 );
@@ -20,62 +32,99 @@ interface Drawing {
 }
 
 const drawings = {
-    // Hero: a desk with the lamp on. The light only shows in dark mode.
-    desk: {
+    // Hero: mountains over a lake. The sun, the moon and their glints are drawn at x = 240 and
+    // moved to where the time puts them; the mountains are solid, so both can set behind them.
+    mountains: {
         size: [480, 212],
         width: 4,
         frames: 3,
         marks: [
-            // light: runs past the desk so it still reaches when the lamp tilts; the paper patch trims it
-            { part: 'light', fill: '116,72 86,96 33,204 246,204 142,80', colour: 'glow' },
-            { fill: '-20,193 500,193 500,226 -20,226', colour: 'paper' },
-            // laptop
-            { fill: '170,58 334,58 338,168 172,170', colour: 'white' },
-            { fill: '150,174 358,173 348,188 162,189', colour: 'blue' },
-            { ink: '168,170 166,120 165,57' },
-            { ink: '163,55 250,53 332,55' },
-            { ink: '331,53 333,110 334,171' },
-            { ink: '146,172 250,171 360,172' },
-            { ink: '147,172 152,184 164,189' },
-            { ink: '360,171 356,184 344,189' },
-            { ink: '228,173 234,179 268,179 274,173', width: 3 },
-            // what it is typing
-            { part: 'code code-1', ink: '184,76 216,75', colour: 'red', width: 6 },
-            { part: 'code code-2', ink: '226,76 268,75', width: 5 },
-            { part: 'code code-3', ink: '198,94 232,93', width: 5 },
-            { part: 'code code-4', ink: '242,94 300,93', colour: 'blue', width: 6 },
-            { part: 'code code-5', ink: '198,112 262,111', width: 5 },
-            { part: 'code code-6', ink: '184,130 206,129', colour: 'red', width: 6 },
-            { ink: '184,148 190,148', width: 5 },
-            { part: 'caret', ink: '198,141 198,154', width: 4 },
-            // lamp
-            { fill: '36,184 48,178 82,178 92,190 36,190', colour: 'red' },
-            { ink: '34,189 42,178 62,175 82,178 90,189' },
-            { ink: '62,175 50,146 36,116' },
-            { ink: '35,118 58,84 84,54' },
-            { ink: oval(35, 117, 5), width: 3.4 },
-            { part: 'shade', fill: '88,40 116,34 146,78 84,100 78,62', colour: 'red' },
-            { part: 'shade', ink: '82,98 74,74 82,50 98,37 112,36' },
-            { part: 'shade', ink: '111,35 128,54 146,76' },
-            { part: 'shade', ink: '80,99 114,90 148,75' },
-            { part: 'shade', ink: '99,95 108,105 122,99 124,87', width: 3.4 },
-            // plant
-            { part: 'leaf leaf-left', fill: '418,140 392,122 378,92 400,98 416,118', colour: 'green', soft: true },
-            { part: 'leaf leaf-left', ink: '417,141 408,114 376,89' },
-            { part: 'leaf leaf-left', ink: '376,89 377,116 396,134 416,141' },
-            { part: 'leaf leaf-mid', fill: '420,138 410,96 424,56 438,92 432,122', colour: 'green', soft: true },
-            { part: 'leaf leaf-mid', ink: '419,140 406,96 423,53' },
-            { part: 'leaf leaf-mid', ink: '423,53 443,92 422,140' },
-            { part: 'leaf leaf-mid', ink: '421,118 422,98 423,80', width: 2.6 },
-            { part: 'leaf leaf-right', fill: '424,140 436,112 464,98 460,124 444,138', colour: 'green', soft: true },
-            { part: 'leaf leaf-right', ink: '424,140 434,108 467,95' },
-            { part: 'leaf leaf-right', ink: '467,95 466,124 446,138 425,141' },
-            { fill: '392,146 446,146 438,190 402,190', colour: 'yellow' },
-            { ink: '386,143 418,141 450,143' },
-            { ink: '390,144 395,168 400,189' },
-            { ink: '447,144 442,168 437,189' },
-            // desk
-            { ink: '2,192 120,190 250,192 370,190 478,192', width: 5 },
+            { fill: '22,30 70,12 190,16 300,8 424,14 460,30 468,80 472,130 473,158 466,164 340,164 140,164 14,164 7,158 9,130 13,80', colour: 'sky', soft: true },
+            // sun
+            { part: 'sun rays', ink: '240,12 240,18', width: 3.4 },
+            { part: 'sun rays', ink: '240,62 240,68', width: 3.4 },
+            { part: 'sun rays', ink: '212,40 218,40', width: 3.4 },
+            { part: 'sun rays', ink: '262,40 268,40', width: 3.4 },
+            { part: 'sun rays', ink: '220,20 224,24', width: 3.4 },
+            { part: 'sun rays', ink: '256,56 260,60', width: 3.4 },
+            { part: 'sun rays', ink: '260,20 256,24', width: 3.4 },
+            { part: 'sun rays', ink: '224,56 220,60', width: 3.4 },
+            { part: 'sun', fill: oval(241.5, 41.5, 16), colour: 'sunlight', soft: true },
+            { part: 'sun', ink: oval(240, 40, 16) },
+            // stars
+            { part: 'star star-1', ink: '52,30 52,38', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-1', ink: '48,34 56,34', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-2', ink: '150,26 150,34', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-2', ink: '146,30 154,30', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-3', ink: '206,24 206,32', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-3', ink: '202,28 210,28', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-1', ink: '262,42 262,50', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-1', ink: '258,46 266,46', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-2', ink: '322,20 322,28', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-2', ink: '318,24 326,24', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-3', ink: '438,32 438,40', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-3', ink: '434,36 442,36', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-2', ink: '286,78 286,86', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-2', ink: '282,82 290,82', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-3', ink: '108,80 108,88', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-3', ink: '104,84 112,84', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-1', ink: '424,68 424,76', colour: 'moonlight', width: 2.4 },
+            { part: 'star star-1', ink: '420,72 428,72', colour: 'moonlight', width: 2.4 },
+            // moon
+            { part: 'moon', fill: '247,24 232,26 224,38 227,52 239,58 252,54 258,45 246,45 239,36', colour: 'moonlight', soft: true },
+            { part: 'moon', ink: '245,22 230,25 222,38 226,52 239,57 251,53 258,43' },
+            { part: 'moon', ink: '245,22 238,31 241,41 249,45 258,43' },
+            // clouds
+            { part: 'cloud cloud-1', fill: '62,62 70,50 84,50 94,40 110,46 116,54 130,56 134,64', colour: 'snow', soft: true },
+            { part: 'cloud cloud-1', ink: '58,63 64,50 80,50 90,38 108,42 114,53 128,52 134,63', width: 3 },
+            { part: 'cloud cloud-1', ink: '70,65 96,64 122,65', width: 2.6 },
+            { part: 'cloud cloud-2', fill: '350,54 356,44 370,44 380,36 394,42 400,50 412,54', colour: 'snow', soft: true },
+            { part: 'cloud cloud-2', ink: '346,55 352,43 366,44 377,34 392,39 397,49 412,54', width: 3 },
+            // birds
+            { part: 'bird bird-1', ink: '286,40 292,34 298,41', width: 2.8 },
+            { part: 'bird bird-1', ink: '298,41 304,33 311,38', width: 2.8 },
+            { part: 'bird bird-2', ink: '314,54 319,49 324,55', width: 2.6 },
+            { part: 'bird bird-2', ink: '324,55 329,48 335,52', width: 2.6 },
+            // far range
+            { fill: '8,164 8,120 34,102 58,108 88,90 126,116 190,130 300,120 356,112 392,92 424,106 446,98 474,118 474,164', colour: 'far' },
+            { ink: '4,121 20,109 34,99 46,104 57,106 72,96 87,87 104,99 124,114', width: 3.2 },
+            { ink: '360,108 376,97 391,89 408,98 424,104 435,99 446,95 462,107 477,117', width: 3.2 },
+            // right peak
+            { fill: '330,82 316,104 324,124 312,142 318,164 246,164 288,120', colour: 'slope-left' },
+            { fill: '330,82 316,104 324,124 312,142 318,164 424,164 372,122', colour: 'slope-right' },
+            { ink: '258,146 286,116 308,96 328,79' },
+            { ink: '327,78 346,96 372,120 398,142 422,161' },
+            { ink: '327,80 315,103 323,123 312,140', width: 2.6 },
+            // main peak
+            { fill: '196,64 184,88 194,108 178,130 186,164 80,164 120,124 150,102', colour: 'slope-left' },
+            { fill: '196,64 184,88 194,108 178,130 186,164 304,164 262,122 230,96', colour: 'slope-right' },
+            { fill: '196,64 226,92 214,90 206,102 196,92 184,104 176,92 160,96', colour: 'snow' },
+            { ink: '76,162 104,136 132,112 164,86 194,60' },
+            { ink: '193,59 212,78 240,102 272,132 302,161' },
+            { ink: '158,93 175,90 183,102 195,90 205,100 213,88 225,90', width: 2.8 },
+            { ink: '190,106 178,129 184,148', width: 2.6 },
+            // lake
+            { fill: '6,164 474,163 468,196 440,207 40,208 12,196', colour: 'water' },
+            { ink: '2,163 120,161 250,163 370,161 478,163', width: 5 },
+            { part: 'glint glint-1', ink: '218,172 240,171 262,172', colour: 'glint', width: 5 },
+            { part: 'glint glint-2', ink: '226,182 242,181 256,182', colour: 'glint', width: 5 },
+            { part: 'glint glint-3', ink: '232,192 241,191 250,192', colour: 'glint', width: 4.5 },
+            { part: 'ripple', ink: '150,184 166,183 184,184', width: 2.6 },
+            { part: 'ripple', ink: '300,196 320,195 338,196', width: 2.6 },
+            { part: 'ripple', ink: '352,176 366,175 382,176', width: 2.6 },
+            // near bank, with pines
+            { fill: '4,176 40,174 84,184 118,206 4,208', colour: 'grass' },
+            { ink: '2,175 40,172 84,182 120,207' },
+            { ink: '38,174 38,164', width: 3.4 },
+            { part: 'pine pine-1', fill: '40,102 56,132 50,132 64,166 14,166 28,132 22,132', colour: 'grass' },
+            { part: 'pine pine-1', ink: '38,99 30,116 20,132 28,131 20,148 11,165' },
+            { part: 'pine pine-1', ink: '38,99 46,116 55,131 48,131 56,148 64,164' },
+            { part: 'pine pine-1', ink: '11,165 38,167 64,164' },
+            { ink: '80,180 80,172', width: 3.2 },
+            { part: 'pine pine-2', fill: '82,130 94,152 89,152 99,174 63,174 74,152 69,152', colour: 'grass' },
+            { part: 'pine pine-2', ink: '80,127 74,140 67,151 73,151 61,173', width: 3.4 },
+            { part: 'pine pine-2', ink: '80,127 86,140 93,151 88,151 99,172', width: 3.4 },
+            { part: 'pine pine-2', ink: '61,173 80,175 99,172', width: 3.4 },
         ],
     },
 
