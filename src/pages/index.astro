@@ -24,15 +24,6 @@ const year = new Date().getFullYear();
                 document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
             })();
         </script>
-        <!-- Hide the page until the dither intro covers it. If that hasn't started in time, show it anyway. -->
-        <script is:inline>
-            (function () {
-                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-                var root = document.documentElement;
-                root.dataset.intro = 'waiting';
-                window.introTimeout = setTimeout(function () { delete root.dataset.intro; }, 2500);
-            })();
-        </script>
     </head>
     <body>
         <header class="site-header">
@@ -104,9 +95,24 @@ const year = new Date().getFullYear();
             <p>&copy; {year} {site.owner.name}</p>
         </footer>
 
-        <script>
-            import '../scripts/dither-intro';
-            import '../scripts/dither-theme';
+        <script is:inline>
+            (function () {
+                var root = document.documentElement;
+                var button = document.getElementById('theme-toggle');
+
+                function apply(theme) {
+                    root.dataset.theme = theme;
+                    button.setAttribute('aria-pressed', String(theme === 'dark'));
+                }
+
+                button.addEventListener('click', function () {
+                    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                    localStorage.setItem('theme', next);
+                    apply(next);
+                });
+
+                apply(root.dataset.theme === 'dark' ? 'dark' : 'light');
+            })();
         </script>
 
         <style>
@@ -135,19 +141,13 @@ const year = new Date().getFullYear();
 
             * { box-sizing: border-box; }
 
-            /* Dither intro: nothing shows until the dots are in place. */
-            :root[data-intro='waiting'] body { opacity: 0; }
-
             /* Dragged text: invert the monochrome palette instead of the browser's blue. */
             ::selection {
                 background: var(--ink);
                 color: var(--bg);
             }
 
-            html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-            @media (prefers-reduced-motion: reduce) {
-                html { scroll-behavior: auto; }
-            }
+            html { -webkit-text-size-adjust: 100%; }
 
             body {
                 margin: 0;
@@ -196,13 +196,8 @@ const year = new Date().getFullYear();
                 color: #0A0A0A;
                 background: #FF5E5B;
                 border-radius: 999px;
-                transition: transform 0.15s ease;
             }
-            nav a.kofi:hover { color: #0A0A0A; text-decoration: none; transform: translateY(-1px) rotate(-2deg); }
-            @media (prefers-reduced-motion: reduce) {
-                nav a.kofi { transition: none; }
-                nav a.kofi:hover { transform: none; }
-            }
+            nav a.kofi:hover { color: #0A0A0A; }
 
             .hero { padding: clamp(3.5rem, 10vw, 6.5rem) 0 clamp(3.5rem, 9vw, 5.5rem); }
             .hero h1 {
@@ -273,17 +268,6 @@ const year = new Date().getFullYear();
                 .cards:not([data-view='row']) .card { margin-top: 0; padding-top: 0; border-top: 0; }
                 .cards:not([data-view='row']) .card:nth-child(odd) { padding-right: 2rem; }
                 .cards:not([data-view='row']) .card:nth-child(even) { padding-left: 2rem; border-left: 1px solid var(--line); }
-            }
-
-            /* Layout switch: cards fade and rise in, staggered. Only the cards animate. */
-            @media (prefers-reduced-motion: no-preference) {
-                .cards.is-switching .card { animation: card-in 0.35s cubic-bezier(0.2, 0, 0, 1) both; }
-                .cards.is-switching .card:nth-child(2) { animation-delay: 0.05s; }
-                .cards.is-switching .card:nth-child(3) { animation-delay: 0.1s; }
-            }
-            @keyframes card-in {
-                from { opacity: 0; transform: translateY(8px); }
-                to { opacity: 1; transform: none; }
             }
 
             #contact p { margin: 0.5rem 0 0; color: var(--text-2); }
@@ -359,18 +343,10 @@ const year = new Date().getFullYear();
                     button.setAttribute('aria-label', grid ? 'Switch to stacked layout' : 'Switch to grid layout');
                 }
 
-                var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
                 button.addEventListener('click', function () {
                     var next = button.dataset.view === 'grid' ? 'row' : 'grid';
                     localStorage.setItem('projects-layout', next);
                     apply(next);
-                    if (!reduceMotion) {
-                        // Restart the animation even when the class is already present.
-                        cards.classList.remove('is-switching');
-                        void cards.offsetWidth;
-                        cards.classList.add('is-switching');
-                    }
                 });
 
                 apply(localStorage.getItem('projects-layout') === 'row' ? 'row' : 'grid');
