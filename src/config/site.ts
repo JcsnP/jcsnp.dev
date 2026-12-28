@@ -76,4 +76,13 @@ export const projects: Project[] = [
         logo: '/rock-paper-nations.svg',
         links: [{ label: 'Website', href: 'https://rockpapernations.jcsnpch.workers.dev/' }],
     },
+    {
+        title: 'History Manager',
+        subtitle: 'Open source Chrome extension that pauses browser history for the sites you choose.',
+        start: 'Dec 2026',
+        tags: ['extension'],
+        href: 'https://github.com/JcsnP/history-manager',
+        logo: '/history-manager.svg',
+        links: [{ label: 'GitHub', href: 'https://github.com/JcsnP/history-manager' }],
+    },
 ];

@@ -224,6 +224,8 @@ const year = new Date().getFullYear();
             h3 { margin: 0; }
             h3 a,
             .email { text-decoration-color: transparent; text-underline-offset: 0.2em; }
+            /* Restated here because the rule above outranks the general a:hover for project names. */
+            h3 a:hover { text-decoration-color: currentColor; }
             .email { overflow-wrap: anywhere; }
 
             .other-link { display: inline-block; margin: 0.375rem 1.25rem 0 0; padding-block: 0.125rem; }
