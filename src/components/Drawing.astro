@@ -1,0 +1,62 @@
+---
+import { getDrawing, type DrawingName, type Mark } from '../drawings';
+import { brush, patch } from '../drawings/brush';
+
+interface Props {
+    name: DrawingName;
+    class?: string;
+    /** Fill the box it is given instead of keeping its proportions. */
+    stretch?: boolean;
+}
+
+const { name, class: className, stretch } = Astro.props;
+const { size = [64, 64], width = 2.8, frames = 1, marks } = getDrawing(name);
+
+/** Shift between two frames of the same stroke: enough to shimmer, not enough to jump. */
+const REDRAW = 0.35;
+
+const draw = (mark: Mark, seed: number) =>
+    'ink' in mark
+        ? { fill: `var(--${mark.colour ?? 'ink'})`, d: brush(mark.ink, mark.width ?? width, seed) }
+        : { fill: `var(--${mark.colour})`, d: patch(mark.fill, mark.soft) };
+
+// Neighbouring marks of the same part move together, so they share a group.
+const parts: { name?: string; marks: { mark: Mark; seed: number }[] }[] = [];
+marks.forEach((mark, i) => {
+    const last = parts.at(-1);
+    if (last && last.name === mark.part) last.marks.push({ mark, seed: i + 1 });
+    else parts.push({ name: mark.part, marks: [{ mark, seed: i + 1 }] });
+});
+---
+
+{/* Always decorative: the text beside a drawing says what it is. */}
+<svg
+    class:list={['drawing', className]}
+    viewBox={`0 0 ${size[0]} ${size[1]}`}
+    preserveAspectRatio={stretch ? 'none' : undefined}
+    aria-hidden="true"
+>
+    {parts.map((part) => (
+        <g class={part.name}>
+            {Array.from({ length: frames }, (_, frame) => (
+                <g class={frames > 1 ? 'frame' : undefined}>
+                    {part.marks.map(({ mark, seed }) => (
+                        <path {...draw(mark, seed + frame * REDRAW)} />
+                    ))}
+                </g>
+            ))}
+        </g>
+    ))}
+</svg>
+
+<style>
+    .drawing {
+        display: block;
+        flex: none;
+        overflow: visible;
+    }
+    /* Without animation only the first frame shows. */
+    .frame + .frame {
+        visibility: hidden;
+    }
+</style>

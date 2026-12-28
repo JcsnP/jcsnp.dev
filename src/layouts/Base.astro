@@ -1,0 +1,159 @@
+---
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/geist';
+import '../styles/global.css';
+import Drawing from '../components/Drawing.astro';
+import { site } from '../config/site';
+
+interface Props {
+    /** Page name for the browser tab. Leave out on the home page. */
+    title?: string;
+    description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={description} />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title ? `${title} | ${site.domain}` : site.domain}</title>
+        <!-- Set the theme before first paint to avoid a flash of the wrong mode -->
+        <script is:inline>
+            (function () {
+                var saved = localStorage.getItem('theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+            })();
+        </script>
+    </head>
+    <body>
+        <main>
+            <slot />
+        </main>
+
+        <footer>
+            <nav aria-label="Social links">
+                <a
+                    href={site.socials.x.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${site.socials.x.handle} on ${site.socials.x.label}`}
+                >
+                    <Drawing name="x" />
+                    {site.socials.x.handle}
+                </a>
+                <a href={site.socials.github.url} target="_blank" rel="noopener noreferrer">
+                    <Drawing name="github" />
+                    {site.socials.github.label}
+                </a>
+            </nav>
+            <button id="theme-toggle" type="button" aria-label="Dark mode">
+                <Drawing name="moon" class="moon" />
+                <Drawing name="sun" class="sun" />
+            </button>
+            <p>
+                &copy; {year} {site.owner.name}
+            </p>
+        </footer>
+
+        <script is:inline>
+            (function () {
+                var root = document.documentElement;
+                var button = document.getElementById('theme-toggle');
+
+                function apply(theme) {
+                    root.dataset.theme = theme;
+                    button.setAttribute('aria-pressed', String(theme === 'dark'));
+                }
+
+                button.addEventListener('click', function () {
+                    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                    localStorage.setItem('theme', next);
+                    apply(next);
+                });
+
+                // Going back can restore a page that was frozen before the theme changed.
+                window.addEventListener('pageshow', function (event) {
+                    var saved = localStorage.getItem('theme');
+                    if (event.persisted && saved) apply(saved);
+                });
+
+                apply(root.dataset.theme === 'dark' ? 'dark' : 'light');
+            })();
+        </script>
+    </body>
+</html>
+
+<style>
+    main {
+        flex: 1;
+    }
+
+    footer {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        row-gap: 0.5rem;
+        padding-block: 5rem 2.5rem;
+    }
+    nav {
+        display: flex;
+        gap: 1.5rem;
+    }
+    nav a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-block: 0.625rem;
+        font-weight: 500;
+        text-decoration-color: transparent;
+    }
+    nav a:hover {
+        text-decoration-color: currentColor;
+    }
+    nav :global(svg) {
+        width: 1.375rem;
+        height: 1.375rem;
+    }
+    p {
+        grid-column: 1 / -1;
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.875rem;
+    }
+
+    /* Pulled out so the drawing itself meets the column edge. */
+    button {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-right: -0.5rem;
+        padding: 0;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+    button :global(svg) {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+
+    /* Moon in light mode, sun in dark: each shows what a click gives you. */
+    button :global(.sun),
+    :global([data-theme='dark']) button :global(.moon) {
+        display: none;
+    }
+    :global([data-theme='dark']) button :global(.sun) {
+        display: block;
+    }
+</style>

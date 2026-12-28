@@ -1,0 +1,96 @@
+/* Light: pen on cool off-white paper. */
+:root {
+  --paper: #eef0f3;
+  --ink: #1b2442;
+  --ink-soft: #465069;
+  --red: #f06a4d;
+  --yellow: #f7c53f;
+  --blue: #7ba7ec;
+  --green: #62b04f;
+  --white: #ffffff;
+  --line: #b9c0ce;
+  --glow: transparent;
+  color-scheme: light;
+}
+
+/* Dark: chalk on a green board. Colours drop so the chalk lines stay on top. */
+:root[data-theme='dark'] {
+  --paper: #1f2e29;
+  --ink: #eef2e6;
+  --ink-soft: #b2c0b5;
+  --red: #c4543c;
+  --yellow: #b98a1f;
+  --blue: #3f6fb5;
+  --green: #3f8038;
+  --white: #34463f;
+  --line: #55685f;
+  --glow: #4b5233;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* One narrow column; the footer sits at the bottom of short pages. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+  font-family:
+    'Geist Variable',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+html {
+  background: var(--paper);
+}
+
+h1,
+h2 {
+  font-family: 'Bricolage Grotesque Variable', 'Geist Variable', system-ui, sans-serif;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(1.875rem, 7vw, 2.375rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.22em;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 3px;
+}

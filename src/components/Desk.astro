@@ -1,0 +1,213 @@
+---
+// The hero scene, playing like a short looping GIF: the laptop types, the lamp leans in
+// to read along, the plant sways. Everything moves in steps to keep the hand-drawn feel.
+import Drawing from './Drawing.astro';
+---
+
+<div>
+    <Drawing name="desk" />
+</div>
+
+<style>
+    div {
+        --loop: 9s;
+        margin-block: clamp(1rem, 6vh, 3.5rem) 2.25rem;
+    }
+
+    /* Visitors who ask for less motion get the finished drawing, standing still. */
+    @media (prefers-reduced-motion: no-preference) {
+        /* Three redraws of every line, one after the other. */
+        div :global(.frame) {
+            animation: redraw 0.84s step-end infinite;
+        }
+        div :global(.frame:nth-child(2)) {
+            animation-delay: -0.56s;
+        }
+        div :global(.frame:nth-child(3)) {
+            animation-delay: -0.28s;
+        }
+
+        /* Laptop */
+        div :global(.code) {
+            transform-box: fill-box;
+            transform-origin: left center;
+            animation: var(--loop) steps(5) infinite;
+        }
+        div :global(.code-1) {
+            animation-name: type-1;
+        }
+        div :global(.code-2) {
+            animation-name: type-2;
+        }
+        div :global(.code-3) {
+            animation-name: type-3;
+        }
+        div :global(.code-4) {
+            animation-name: type-4;
+        }
+        div :global(.code-5) {
+            animation-name: type-5;
+        }
+        div :global(.code-6) {
+            animation-name: type-6;
+        }
+        div :global(.caret) {
+            animation: blink 1.125s step-end infinite;
+        }
+
+        /* Lamp: the shade and its light turn together around the neck. */
+        div :global(.shade),
+        div :global(.light) {
+            transform-origin: 82px 52px;
+            animation: read-along var(--loop) steps(4) infinite;
+        }
+
+        /* Plant: each leaf turns around the soil, slightly out of time with the others. */
+        div :global(.leaf) {
+            transform-origin: 420px 142px;
+            animation: sway 2.4s steps(7) infinite alternate;
+        }
+        div :global(.leaf-left) {
+            animation-delay: -0.7s;
+        }
+        div :global(.leaf-right) {
+            animation-delay: -1.5s;
+        }
+    }
+
+    @keyframes redraw {
+        0% {
+            visibility: visible;
+        }
+        33.333%,
+        100% {
+            visibility: hidden;
+        }
+    }
+    @keyframes blink {
+        0% {
+            opacity: 1;
+        }
+        50%,
+        100% {
+            opacity: 0;
+        }
+    }
+    @keyframes sway {
+        from {
+            transform: rotate(-4deg);
+        }
+        to {
+            transform: rotate(5deg);
+        }
+    }
+    /* Leans further with every line, then looks up when the screen clears. */
+    @keyframes read-along {
+        0%,
+        6% {
+            transform: rotate(-5deg);
+        }
+        12%,
+        24% {
+            transform: rotate(-1deg);
+        }
+        30%,
+        42% {
+            transform: rotate(3deg);
+        }
+        48%,
+        91% {
+            transform: rotate(7deg);
+        }
+        96%,
+        100% {
+            transform: rotate(-5deg);
+        }
+    }
+
+    /* One line each. They start in turn and clear together at 92%. */
+    @keyframes type-1 {
+        0%,
+        4% {
+            transform: scaleX(0);
+        }
+        8%,
+        92% {
+            transform: scaleX(1);
+        }
+        92.01%,
+        100% {
+            transform: scaleX(0);
+        }
+    }
+    @keyframes type-2 {
+        0%,
+        10% {
+            transform: scaleX(0);
+        }
+        15%,
+        92% {
+            transform: scaleX(1);
+        }
+        92.01%,
+        100% {
+            transform: scaleX(0);
+        }
+    }
+    @keyframes type-3 {
+        0%,
+        20% {
+            transform: scaleX(0);
+        }
+        24%,
+        92% {
+            transform: scaleX(1);
+        }
+        92.01%,
+        100% {
+            transform: scaleX(0);
+        }
+    }
+    @keyframes type-4 {
+        0%,
+        26% {
+            transform: scaleX(0);
+        }
+        32%,
+        92% {
+            transform: scaleX(1);
+        }
+        92.01%,
+        100% {
+            transform: scaleX(0);
+        }
+    }
+    @keyframes type-5 {
+        0%,
+        37% {
+            transform: scaleX(0);
+        }
+        44%,
+        92% {
+            transform: scaleX(1);
+        }
+        92.01%,
+        100% {
+            transform: scaleX(0);
+        }
+    }
+    @keyframes type-6 {
+        0%,
+        50% {
+            transform: scaleX(0);
+        }
+        54%,
+        92% {
+            transform: scaleX(1);
+        }
+        92.01%,
+        100% {
+            transform: scaleX(0);
+        }
+    }
+</style>

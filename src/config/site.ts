@@ -1,6 +1,8 @@
 // Single source of truth for site-wide identity and contact details.
 // Change values here instead of editing the pages.
 
+import type { DrawingName } from '../drawings';
+
 export const site = {
     /** Domain shown in the brand and titles. */
     domain: 'jcsnp',
@@ -23,6 +25,10 @@ export const site = {
             handle: '@_jcsnp',
             url: 'https://x.com/_jcsnp',
         },
+        github: {
+            label: 'GitHub',
+            url: 'https://github.com/JcsnP',
+        },
         kofi: {
             label: 'Ko-fi',
             url: 'https://ko-fi.com/jcsnp',
@@ -40,22 +46,39 @@ interface Project {
     end?: string;
     tags: string[];
     href: string;
-    logo: string;
+    /** Which drawing from src/drawings stands for it. */
+    drawing: DrawingName;
     links: { label: string; href: string }[];
 }
 
-/** Projects listed in the Projects section, in display order. */
+/** Projects listed on the Projects page, newest first. Add new ones at the top. */
 export const projects: Project[] = [
     {
-        title: 'Minutely',
-        subtitle: 'Daily time log app.',
-        start: 'Nov 2026',
-        tags: ['mobile'],
-        href: 'https://tryminutely.com/',
-        logo: '/minutely.svg',
+        title: 'History Manager',
+        subtitle: 'Open source Chrome extension that pauses browser history for the sites you choose.',
+        start: 'Dec 2026',
+        tags: ['extension'],
+        href: 'https://github.com/JcsnP/history-manager',
+        drawing: 'pausedWindow',
         links: [
-            { label: 'Website', href: 'https://tryminutely.com/' },
-            { label: 'App Store', href: 'https://apps.apple.com/us/app/minutely-daily-time-log/id6835016205' },
+            {
+                label: 'GitHub',
+                href: 'https://github.com/JcsnP/history-manager',
+            },
+        ],
+    },
+    {
+        title: 'Rock Paper Nations',
+        subtitle: 'Rock paper scissors against other players. If you lose, your country loses.',
+        start: 'Dec 2026',
+        tags: ['website'],
+        href: 'https://rockpapernations.jcsnpch.workers.dev/',
+        drawing: 'fist',
+        links: [
+            {
+                label: 'Website',
+                href: 'https://rockpapernations.jcsnpch.workers.dev/',
+            },
         ],
     },
     {
@@ -64,25 +87,22 @@ export const projects: Project[] = [
         start: 'Dec 2026',
         tags: ['website'],
         href: 'https://coordinate-map.pages.dev/',
-        logo: '/coordinate-map.svg',
+        drawing: 'pin',
         links: [{ label: 'Website', href: 'https://coordinate-map.pages.dev/' }],
     },
     {
-        title: 'Rock Paper Nations',
-        subtitle: 'Rock paper scissors against other players. If you lose, your country loses.',
-        start: 'Dec 2026',
-        tags: ['website'],
-        href: 'https://rockpapernations.jcsnpch.workers.dev/',
-        logo: '/rock-paper-nations.svg',
-        links: [{ label: 'Website', href: 'https://rockpapernations.jcsnpch.workers.dev/' }],
-    },
-    {
-        title: 'History Manager',
-        subtitle: 'Open source Chrome extension that pauses browser history for the sites you choose.',
-        start: 'Dec 2026',
-        tags: ['extension'],
-        href: 'https://github.com/JcsnP/history-manager',
-        logo: '/history-manager.svg',
-        links: [{ label: 'GitHub', href: 'https://github.com/JcsnP/history-manager' }],
+        title: 'Minutely',
+        subtitle: 'Daily time log app.',
+        start: 'Nov 2026',
+        tags: ['mobile'],
+        href: 'https://tryminutely.com/',
+        drawing: 'clock',
+        links: [
+            { label: 'Website', href: 'https://tryminutely.com/' },
+            {
+                label: 'App Store',
+                href: 'https://apps.apple.com/us/app/minutely-daily-time-log/id6835016205',
+            },
+        ],
     },
 ];

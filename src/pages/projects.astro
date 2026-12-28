@@ -1,0 +1,113 @@
+---
+import Drawing from '../components/Drawing.astro';
+import Row from '../components/Row.astro';
+import { projects, site } from '../config/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Projects" description={`Apps, websites and extensions made by ${site.owner.name}.`}>
+    <a class="back" id="back" href="/">
+        <Drawing name="back" />
+        Back
+    </a>
+    <h1>Projects</h1>
+
+    <ul>
+        {projects.map((project, i) => {
+            // The name already links to the project, so only list the other places to find it.
+            const otherLinks = project.links.filter((link) => link.href !== project.href);
+            return (
+                <Row
+                    drawing={project.drawing}
+                    title={project.title}
+                    href={project.href}
+                    text={project.subtitle}
+                    connected={i < projects.length - 1}
+                >
+                    <p class="meta">
+                        <span>{project.end ? `${project.start} – ${project.end}` : `Since ${project.start}`}</span>
+                        {project.tags.map((tag) => (
+                            <span class="tag">
+                                <Drawing name="swipe" stretch />
+                                {tag}
+                            </span>
+                        ))}
+                        {otherLinks.map((link) => (
+                            <a href={link.href} target="_blank" rel="noopener noreferrer">
+                                {link.label}
+                            </a>
+                        ))}
+                    </p>
+                </Row>
+            );
+        })}
+    </ul>
+</Base>
+
+<script>
+    // Return to the page the visitor came from. Anyone who landed here directly
+    // (or opened a new tab) has nothing of ours to go back to, so the link leads home.
+    document.getElementById('back')?.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const cameFromHere = document.referrer.startsWith(`${location.origin}/`);
+        if (!cameFromHere || history.length < 2) return;
+        event.preventDefault();
+        history.back();
+    });
+</script>
+
+<style>
+    .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.625rem;
+        margin-top: clamp(1.5rem, 6vh, 3.5rem);
+        padding-block: 0.625rem;
+        font-weight: 500;
+        text-decoration-color: transparent;
+    }
+    .back:hover {
+        text-decoration-color: currentColor;
+    }
+    .back :global(svg) {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+    h1 {
+        margin-top: 1.5rem;
+    }
+    ul {
+        display: grid;
+        --gap: 2.75rem;
+        gap: var(--gap);
+        margin: 2.5rem 0 0;
+        padding: 0;
+        list-style: none;
+    }
+    /* Icons start level with the names, so the line between them has a clear run. */
+    ul > :global(li) {
+        align-items: flex-start;
+    }
+    .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        margin: 0.375rem 0 0;
+        color: var(--ink-soft);
+        font-size: 0.875rem;
+    }
+    .tag {
+        position: relative;
+        isolation: isolate;
+        padding-inline: 0.5rem;
+        color: var(--ink);
+        text-transform: capitalize;
+    }
+    .tag :global(svg) {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+    }
+</style>

@@ -9,3 +9,9 @@
 ## Development
 
 - Follow the dev-server instructions in `AGENTS.md` (`astro dev --background`).
+
+## Design
+
+- Use hand-drawn, illustrator-style assets for icons and images: brush-and-ink lines with flat colour set slightly off the lines. Do not use icon sets, emoji, stock images or plain geometric icons.
+- Add new drawings to `src/drawings/index.ts` and render them with `src/components/Drawing.astro`, so they share the same brush and follow light and dark mode.
+- Every project on the Projects page gets its own drawing instead of its app logo.
