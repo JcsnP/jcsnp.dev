@@ -3,12 +3,25 @@ import Desk from '../components/Desk.astro';
 import Row from '../components/Row.astro';
 import { site } from '../config/site';
 import Base from '../layouts/Base.astro';
+
+// Ties the name, the handle and the social profiles together as one person.
+const schema = {
+    '@type': 'ProfilePage',
+    mainEntity: {
+        '@type': 'Person',
+        name: site.owner.name,
+        alternateName: site.owner.alias,
+        url: new URL('/', Astro.site),
+        jobTitle: 'Software developer',
+        sameAs: Object.values(site.socials).map((social) => social.url),
+    },
+};
 ---
 
-<Base>
+<Base schema={schema}>
     <Desk />
     <h1>Hi, I’m {site.owner.name}.</h1>
-    <p>I build software and tinker with ideas.</p>
+    <p>I build software and tinker with ideas. Online I go by {site.owner.alias}.</p>
 
     <ul>
         <Row drawing="toolbox" title="Projects" href="/projects/" text="Apps, websites and extensions I’ve made." />

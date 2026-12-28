@@ -4,10 +4,11 @@
 import type { DrawingName } from '../drawings';
 
 export const site = {
-    /** Domain shown in the brand and titles. */
-    domain: 'jcsnp',
-    /** Browser-tab and meta description. */
-    description: 'Personal site of Chitsanupong Paenyoi: projects and contact.',
+    /** Home page title in the browser tab and search results. */
+    title: 'Chitsanupong Paenyoi (JcsnP) | Software developer',
+    /** Text under the title in search results. */
+    description:
+        'Chitsanupong Paenyoi, also known as JcsnP, is a software developer who makes apps, websites and browser extensions. See projects and get in touch.',
 
     owner: {
         /** Full name, used in the hero heading and the copyright line. */

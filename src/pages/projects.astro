@@ -3,9 +3,14 @@ import Drawing from '../components/Drawing.astro';
 import Row from '../components/Row.astro';
 import { projects, site } from '../config/site';
 import Base from '../layouts/Base.astro';
+
+const names = projects.map((project) => project.title).join(', ');
 ---
 
-<Base title="Projects" description={`Apps, websites and extensions made by ${site.owner.name}.`}>
+<Base
+    title="Projects"
+    description={`Apps, websites and extensions made by ${site.owner.name} (${site.owner.alias}): ${names}.`}
+>
     <a class="back" id="back" href="/">
         <Drawing name="back" />
         Back

@@ -6,12 +6,16 @@ import Drawing from '../components/Drawing.astro';
 import { site } from '../config/site';
 
 interface Props {
-    /** Page name for the browser tab. Leave out on the home page. */
+    /** Page name for the browser tab and search results. Leave out on the home page. */
     title?: string;
     description?: string;
+    /** Structured data (schema.org) that tells search engines what the page is about. */
+    schema?: Record<string, unknown>;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, schema } = Astro.props;
+const pageTitle = title ? `${title} | ${site.owner.name} (${site.owner.alias})` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 ---
 
@@ -24,7 +28,25 @@ const year = new Date().getFullYear();
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={description} />
         <meta name="generator" content={Astro.generator} />
-        <title>{title ? `${title} | ${site.domain}` : site.domain}</title>
+        <title>{pageTitle}</title>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={site.owner.name} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:creator" content={site.socials.x.handle} />
+        {schema && (
+            <script
+                is:inline
+                type="application/ld+json"
+                set:html={JSON.stringify({
+                    '@context': 'https://schema.org',
+                    ...schema,
+                }).replace(/</g, '\\u003c')}
+            />
+        )}
         <!-- Set the theme before first paint to avoid a flash of the wrong mode -->
         <script is:inline>
             (function () {
@@ -44,13 +66,13 @@ const year = new Date().getFullYear();
                 <a
                     href={site.socials.x.url}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="me noopener noreferrer"
                     aria-label={`${site.socials.x.handle} on ${site.socials.x.label}`}
                 >
                     <Drawing name="x" />
                     {site.socials.x.handle}
                 </a>
-                <a href={site.socials.github.url} target="_blank" rel="noopener noreferrer">
+                <a href={site.socials.github.url} target="_blank" rel="me noopener noreferrer">
                     <Drawing name="github" />
                     {site.socials.github.label}
                 </a>
