@@ -45,11 +45,11 @@ interface Project {
     start: string;
     /** Month it stopped being active. Leave out while it is active, and the site shows "Since <start>". */
     end?: string;
-    tags: string[];
     href: string;
     /** Which drawing from src/drawings stands for it. */
     drawing: DrawingName;
-    links: { label: string; href: string }[];
+    /** Every place to find it, each shown with a small drawing. */
+    links: { label: string; href: string; drawing: DrawingName }[];
 }
 
 /** Projects listed on the Projects page, newest first. Add new ones at the top. */
@@ -58,12 +58,12 @@ export const projects: Project[] = [
         title: 'History Manager',
         subtitle: 'Open source Chrome extension that pauses browser history for the sites you choose.',
         start: 'Dec 2026',
-        tags: ['extension'],
         href: 'https://github.com/JcsnP/history-manager',
         drawing: 'pausedWindow',
         links: [
             {
                 label: 'GitHub',
+                drawing: 'github',
                 href: 'https://github.com/JcsnP/history-manager',
             },
         ],
@@ -72,12 +72,12 @@ export const projects: Project[] = [
         title: 'Rock Paper Nations',
         subtitle: 'Rock paper scissors against other players. If you lose, your country loses.',
         start: 'Dec 2026',
-        tags: ['website'],
         href: 'https://rockpapernations.jcsnpch.workers.dev/',
         drawing: 'fist',
         links: [
             {
                 label: 'Website',
+                drawing: 'globe',
                 href: 'https://rockpapernations.jcsnpch.workers.dev/',
             },
         ],
@@ -86,22 +86,21 @@ export const projects: Project[] = [
         title: 'Coordinate Map',
         subtitle: 'Zoom into a map grid to find coordinates, one decimal place at a time.',
         start: 'Dec 2026',
-        tags: ['website'],
         href: 'https://coordinate-map.pages.dev/',
         drawing: 'pin',
-        links: [{ label: 'Website', href: 'https://coordinate-map.pages.dev/' }],
+        links: [{ label: 'Website', drawing: 'globe', href: 'https://coordinate-map.pages.dev/' }],
     },
     {
         title: 'Minutely',
         subtitle: 'Daily time log app.',
         start: 'Nov 2026',
-        tags: ['mobile'],
         href: 'https://tryminutely.com/',
         drawing: 'clock',
         links: [
-            { label: 'Website', href: 'https://tryminutely.com/' },
+            { label: 'Website', drawing: 'globe', href: 'https://tryminutely.com/' },
             {
                 label: 'App Store',
+                drawing: 'phone',
                 href: 'https://apps.apple.com/us/app/minutely-daily-time-log/id6835016205',
             },
         ],

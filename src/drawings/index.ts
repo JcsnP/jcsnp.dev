@@ -213,18 +213,6 @@ const drawings = {
         ],
     },
 
-    // A pencil line from one list icon down to the next. Stretched to fit the space.
-    connector: {
-        size: [8, 100],
-        marks: [{ ink: '4,1 3,30 5,62 4,99', colour: 'line', width: 2.8 }],
-    },
-
-    // A marker swipe behind a tag. Stretched to fit the word.
-    swipe: {
-        size: [100, 24],
-        marks: [{ fill: '1,4 28,1 66,3 99,0 97,12 99,21 62,24 30,22 2,24 3,13', colour: 'line' }],
-    },
-
     // Small ones: a wider brush so they hold up at text size.
     x: {
         width: 7,
@@ -242,6 +230,27 @@ const drawings = {
             { ink: '24,54 15,55 11,49 5,48', width: 4.5 },
             { ink: '24,26 24,32', width: 6 },
             { ink: '40,26 40,32', width: 6 },
+        ],
+    },
+    globe: {
+        width: 5,
+        marks: [
+            { fill: oval(34, 34, 25), colour: 'blue', soft: true },
+            { ink: oval(32, 32, 25) },
+            { ink: '32,8 21,19 20,33 23,47 32,56', width: 4.5 },
+            { ink: '33,8 43,19 45,32 42,46 33,56', width: 4.5 },
+            { ink: '8,32 32,34 56,31', width: 4.5 },
+        ],
+    },
+    phone: {
+        width: 5.5,
+        marks: [
+            { fill: '19,8 49,7 50,59 20,60', colour: 'yellow' },
+            { ink: '17,7 16,32 17,57' },
+            { ink: '15,6 32,5 48,6' },
+            { ink: '47,5 48,32 47,58' },
+            { ink: '16,57 32,58 49,57' },
+            { ink: '28,48 36,48', width: 5 },
         ],
     },
     back: {
